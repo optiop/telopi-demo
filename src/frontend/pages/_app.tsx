@@ -10,6 +10,7 @@ import AnalyticsTag from '../components/AnalyticsTag/AnalyticsTag';
 import { ThemeProvider } from 'styled-components';
 import Theme from '../styles/Theme';
 import FrontendTracer from '../utils/telemetry/FrontendTracer';
+import FrontendFaro from '../utils/telemetry/FrontendFaro';
 import SessionGateway from '../gateways/Session.gateway';
 import { OpenFeatureProvider, OpenFeature } from '@openfeature/react-sdk';
 import { FlagdWebProvider } from '@openfeature/flagd-web-provider';
@@ -22,12 +23,16 @@ declare global {
       NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT?: string;
       NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT?: string;
       IS_SYNTHETIC_REQUEST?: string;
+      NEXT_PUBLIC_FARO_URL?: string;
+      NEXT_PUBLIC_FARO_APP_NAME?: string;
+      NEXT_PUBLIC_FARO_ENVIRONMENT?: string;
     };
   }
 }
 
 if (typeof window !== 'undefined') {
   FrontendTracer();
+  FrontendFaro();
   if (window.location) {
     const session = SessionGateway.getSession();
 

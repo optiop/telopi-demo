@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.17.0",
+    "@grafana/faro-web-sdk": "^2.16.0",
     "@grpc/grpc-js": "1.14.7",
     "@openfeature/flagd-provider": "0.18.0",
     "@openfeature/flagd-web-provider": "0.8.0",
