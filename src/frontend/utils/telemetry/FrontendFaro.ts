@@ -9,8 +9,9 @@ import { faro, getWebInstrumentations, initializeFaro } from '@grafana/faro-web-
  * web vitals, errors and sessions. Off unless PUBLIC_FARO_URL is set, so the
  * shop behaves as upstream's without it.
  *
- * No Faro tracing: the OpenTelemetry SDK already traces fetch and XHR, and two
- * instrumentations patching fetch would fight. Name the Faro app after the
+ * No Faro tracing: the OpenTelemetry SDK already traces fetch and XHR. Each
+ * ignores the other's exports, or every export would report the other's and
+ * the two would send to each other for as long as a tab is open. Name the Faro app after the
  * OpenTelemetry browser service (WEB_OTEL_SERVICE_NAME) so the RUM app's
  * failed-requests panel finds those spans' metrics.
  */
@@ -35,6 +36,8 @@ const FrontendFaro = () => {
       },
       // The OpenTelemetry SDK's console instrumentation already sends console output.
       instrumentations: getWebInstrumentations({ captureConsole: false }),
+      // The OpenTelemetry SDK's exports (FrontendTracer.ts).
+      ignoreUrls: [/\/otlp-http\//, /\/v1\/(traces|logs)$/],
     });
   } catch {
     // Telemetry must never break the shop.

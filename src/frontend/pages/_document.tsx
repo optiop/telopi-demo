@@ -29,7 +29,9 @@ export default class MyDocument extends Document<{ envString: string }> {
 
       const initialProps = await Document.getInitialProps(ctx);
       const baggage = propagation.getBaggage(context.active());
-      const isSyntheticRequest = baggage?.getEntry('synthetic_request')?.value === 'true';
+      // Telopi: behind https (PUBLIC_FARO_URL set), the collector's plain http
+      // address would be mixed content, so synthetic browsers use the public one.
+      const isSyntheticRequest = baggage?.getEntry('synthetic_request')?.value === 'true' && !PUBLIC_FARO_URL;
 
       const otlpTracesEndpoint = isSyntheticRequest
           ? `http://${OTEL_COLLECTOR_HOST}:4318/v1/traces`
