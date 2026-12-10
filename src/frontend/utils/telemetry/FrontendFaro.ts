@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import { faro, getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
+import { getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
 
 /**
  * Telopi (optiop/telopi-demo): Grafana Faro beside the OpenTelemetry browser
@@ -11,10 +11,15 @@ import { faro, getWebInstrumentations, initializeFaro } from '@grafana/faro-web-
  *
  * No Faro tracing: the OpenTelemetry SDK already traces fetch and XHR. Each
  * ignores the other's exports, or every export would report the other's and
- * the two would send to each other for as long as a tab is open. Name the Faro app after the
- * OpenTelemetry browser service (WEB_OTEL_SERVICE_NAME) so the RUM app's
- * failed-requests panel finds those spans' metrics.
+ * the two would send to each other for as long as a tab is open. Name the
+ * Faro app after the OpenTelemetry browser service (WEB_OTEL_SERVICE_NAME)
+ * so the RUM app's failed-requests panel finds those spans' metrics.
+ *
+ * Started once per page. Not `faro.api`: before initializeFaro, the SDK's
+ * exported faro is a placeholder whose api is already set (no-op calls).
  */
+let started = false;
+
 const FrontendFaro = () => {
   const {
     NEXT_PUBLIC_FARO_URL = '',
@@ -23,9 +28,10 @@ const FrontendFaro = () => {
     NEXT_PUBLIC_OTEL_SERVICE_NAME = '',
   } = window.ENV ?? {};
 
-  if (!NEXT_PUBLIC_FARO_URL || faro.api) {
+  if (!NEXT_PUBLIC_FARO_URL || started) {
     return;
   }
+  started = true;
 
   try {
     initializeFaro({
