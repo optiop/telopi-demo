@@ -11,6 +11,9 @@ const {
   PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
   PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
   OTEL_COLLECTOR_HOST,
+  PUBLIC_FARO_URL = '',
+  PUBLIC_FARO_APP_NAME = '',
+  PUBLIC_FARO_ENVIRONMENT = '',
 } = process.env;
 
 export default class MyDocument extends Document<{ envString: string }> {
@@ -26,7 +29,9 @@ export default class MyDocument extends Document<{ envString: string }> {
 
       const initialProps = await Document.getInitialProps(ctx);
       const baggage = propagation.getBaggage(context.active());
-      const isSyntheticRequest = baggage?.getEntry('synthetic_request')?.value === 'true';
+      // Telopi: behind https (PUBLIC_FARO_URL set), the collector's plain http
+      // address would be mixed content, so synthetic browsers use the public one.
+      const isSyntheticRequest = baggage?.getEntry('synthetic_request')?.value === 'true' && !PUBLIC_FARO_URL;
 
       const otlpTracesEndpoint = isSyntheticRequest
           ? `http://${OTEL_COLLECTOR_HOST}:4318/v1/traces`
@@ -43,6 +48,9 @@ export default class MyDocument extends Document<{ envString: string }> {
           NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: '${otlpTracesEndpoint}',
           NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: '${otlpLogsEndpoint}',
           IS_SYNTHETIC_REQUEST: '${isSyntheticRequest}',
+          NEXT_PUBLIC_FARO_URL: ${JSON.stringify(PUBLIC_FARO_URL)},
+          NEXT_PUBLIC_FARO_APP_NAME: ${JSON.stringify(PUBLIC_FARO_APP_NAME)},
+          NEXT_PUBLIC_FARO_ENVIRONMENT: ${JSON.stringify(PUBLIC_FARO_ENVIRONMENT)},
         };`;
       return {
         ...initialProps,
