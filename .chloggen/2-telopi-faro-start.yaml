@@ -1,0 +1,7 @@
+change_type: bug_fix
+
+component: frontend
+
+note: "Telopi (PLT-325): Faro starts. The guard checked faro.api, which the SDK sets on its placeholder before initializeFaro."
+
+issues: [2]
