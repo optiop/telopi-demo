@@ -1,0 +1,7 @@
+change_type: enhancement
+
+component: frontend
+
+note: "Telopi (PLT-325): Grafana Faro beside the OpenTelemetry browser SDK when PUBLIC_FARO_URL is set, and a workflow building the frontend image."
+
+issues: [1]

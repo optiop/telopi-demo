@@ -1,3 +1,5 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
 # Telopi: builds the shop's frontend, with Grafana Faro (src/frontend/utils/
 # telemetry/FrontendFaro.ts), as ghcr.io/optiop/telopi-demo-frontend:sha-<short>.
 # The other components run upstream's images. optiop/gaas pins the tag
