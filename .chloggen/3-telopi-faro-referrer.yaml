@@ -1,0 +1,7 @@
+change_type: enhancement
+
+component: frontend
+
+note: "Telopi (PLT-332): Faro reports where visitors came from, a `referrer` event with the other site's hostname, as Telopi's customer snippet does."
+
+issues: [3]

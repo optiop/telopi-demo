@@ -17,6 +17,12 @@ import { getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
  *
  * Started once per page. Not `faro.api`: before initializeFaro, the SDK's
  * exported faro is a placeholder whose api is already set (no-op calls).
+ *
+ * Also reports where the visitor came from, as Telopi's customer snippet does
+ * (optiop/gaas infrastructure/data-plane/hetzner/clients/faro/snippet.html):
+ * a "referrer" event with only the referring site's hostname, once per page
+ * load, and nothing when the visitor came from the shop's own pages (with or
+ * without "www.").
  */
 let started = false;
 
@@ -34,7 +40,7 @@ const FrontendFaro = () => {
   started = true;
 
   try {
-    initializeFaro({
+    const faro = initializeFaro({
       url: NEXT_PUBLIC_FARO_URL,
       app: {
         name: NEXT_PUBLIC_FARO_APP_NAME || NEXT_PUBLIC_OTEL_SERVICE_NAME || 'frontend-web',
@@ -45,6 +51,12 @@ const FrontendFaro = () => {
       // The OpenTelemetry SDK's exports (FrontendTracer.ts).
       ignoreUrls: [/\/otlp-http\//, /\/v1\/(traces|logs)$/],
     });
+
+    const bare = (host: string) => host.replace(/^www\./, '');
+    const from = document.referrer ? new URL(document.referrer).hostname : '';
+    if (from && bare(from) !== bare(window.location.hostname)) {
+      faro.api.pushEvent('referrer', { host: from });
+    }
   } catch {
     // Telemetry must never break the shop.
   }
