@@ -249,6 +249,33 @@ class WebsiteUser(HttpUser):
             self.index()
 
 
+# Telopi (PLT-332): where the browser users come from. The shop's Faro sends
+# a `referrer` event with the other site's hostname (FrontendFaro.ts), so
+# play's "Where visitors come from" and "Sessions from AI assistants" panels
+# fill. None is a direct visit, which sends no event.
+BROWSER_REFERRERS = [
+    None,
+    None,
+    "https://www.google.com/",
+    "https://www.google.com/",
+    "https://www.bing.com/",
+    "https://duckduckgo.com/",
+    "https://www.facebook.com/",
+    "https://t.co/",
+    "https://www.linkedin.com/",
+    "https://www.reddit.com/",
+    "https://chatgpt.com/",
+    "https://perplexity.ai/",
+    "https://claude.ai/",
+    "https://gemini.google.com/",
+    "https://copilot.microsoft.com/",
+]
+
+
+def random_referrer():
+    return random.choice(BROWSER_REFERRERS)
+
+
 browser_traffic_enabled = os.environ.get("LOCUST_BROWSER_TRAFFIC_ENABLED", "").lower() in ("true", "yes", "on")
 
 if browser_traffic_enabled:
@@ -264,7 +291,7 @@ if browser_traffic_enabled:
                 try:
                     page.on("console", lambda msg: print(msg.text))
                     await page.route('**/*', add_baggage_header)
-                    await page.goto("/cart", wait_until="domcontentloaded")
+                    await page.goto("/cart", wait_until="domcontentloaded", referer=random_referrer())
                     await page.select_option('[name="currency_code"]', 'CHF')
                     await page.wait_for_timeout(2000)  # giving the browser time to export the traces
                     logging.info("Currency changed to CHF")
@@ -285,7 +312,7 @@ if browser_traffic_enabled:
                         predicate=lambda r: '/images/products/RoofBinoculars.jpg' in r.url and r.status == 200,
                         timeout=15000
                     ):
-                        await page.goto("/", wait_until="domcontentloaded")
+                        await page.goto("/", wait_until="domcontentloaded", referer=random_referrer())
                     await page.click('p:has-text("Roof Binoculars")')
                     await page.wait_for_load_state("domcontentloaded")
                     await page.click('button:has-text("Add To Cart")')

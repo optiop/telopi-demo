@@ -30,3 +30,10 @@ Locust's bind address inside the container.
   defaulting to `9` and `1`. Raise `LOCUST_BROWSER_USER_WEIGHT` for more
   browser/frontend traffic, at the cost of more concurrent Chromium
   processes.
+
+Telopi: each browser user's first page opens with a referrer picked at random
+from `BROWSER_REFERRERS` in `locustfile.py` (search, social and AI-assistant
+sites, or none for a direct visit), so the frontend's Faro `referrer` event
+fires (PLT-332). The image is built as
+`ghcr.io/optiop/telopi-demo-load-generator:sha-<short>` by
+`.github/workflows/telopi-load-generator-image.yml`.
