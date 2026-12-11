@@ -2,6 +2,6 @@ change_type: enhancement
 
 component: load-generator
 
-note: "Telopi (PLT-332): browser users arrive from a mix of search, social and AI-assistant sites (or directly), so the shop's Faro `referrer` event fires; the image is built as ghcr.io/optiop/telopi-demo-load-generator."
+note: "Telopi (PLT-332): browser users arrive from search, social and AI-assistant sites (or directly), so Faro's `referrer` event fires; own image."
 
 issues: [4]
