@@ -1,0 +1,7 @@
+change_type: enhancement
+
+component: frontend
+
+note: "Telopi (PLT-339): sample JavaScript errors on the home, product, cart and order pages and on add to cart, at a low rate per visit, so Telopi's RUM errors views have data. On only with Faro; `PUBLIC_FARO_SAMPLE_ERRORS` scales the rate (0 turns it off)."
+
+issues: []

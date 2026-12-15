@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import { getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
+import { type Faro, getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
 
 /**
  * Telopi (optiop/telopi-demo): Grafana Faro beside the OpenTelemetry browser
@@ -25,6 +25,9 @@ import { getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
  * without "www.").
  */
 let started = false;
+let instance: Faro | undefined;
+
+export const getFaro = () => instance;
 
 const FrontendFaro = () => {
   const {
@@ -51,6 +54,7 @@ const FrontendFaro = () => {
       // The OpenTelemetry SDK's exports (FrontendTracer.ts).
       ignoreUrls: [/\/otlp-http\//, /\/v1\/(traces|logs)$/],
     });
+    instance = faro;
 
     const bare = (host: string) => host.replace(/^www\./, '');
     const from = document.referrer ? new URL(document.referrer).hostname : '';

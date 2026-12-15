@@ -11,6 +11,9 @@ import { ThemeProvider } from 'styled-components';
 import Theme from '../styles/Theme';
 import FrontendTracer from '../utils/telemetry/FrontendTracer';
 import FrontendFaro from '../utils/telemetry/FrontendFaro';
+import { pointForPage, sampleError } from '../utils/telemetry/SampleErrors';
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
 import SessionGateway from '../gateways/Session.gateway';
 import { OpenFeatureProvider, OpenFeature } from '@openfeature/react-sdk';
 import { FlagdWebProvider } from '@openfeature/flagd-web-provider';
@@ -26,6 +29,7 @@ declare global {
       NEXT_PUBLIC_FARO_URL?: string;
       NEXT_PUBLIC_FARO_APP_NAME?: string;
       NEXT_PUBLIC_FARO_ENVIRONMENT?: string;
+      NEXT_PUBLIC_FARO_SAMPLE_ERRORS?: string;
     };
   }
 }
@@ -66,6 +70,14 @@ if (typeof window !== 'undefined') {
 const queryClient = new QueryClient();
 
 function MyApp({ Component, pageProps }: AppProps) {
+  const { pathname, asPath } = useRouter();
+  useEffect(() => {
+    const point = pointForPage(pathname);
+    if (point) {
+      sampleError(point);
+    }
+  }, [pathname, asPath]);
+
   return (
     <ThemeProvider theme={Theme}>
       <OpenFeatureProvider>
