@@ -7,6 +7,7 @@ import ApiGateway from '../gateways/Api.gateway';
 import { CartItem, OrderResult, PlaceOrderRequest } from '../protos/demo';
 import { IProductCart } from '../types/Cart';
 import { useCurrency } from './Currency.provider';
+import { sampleError } from '../utils/telemetry/SampleErrors';
 
 interface IContext {
   cart: IProductCart;
@@ -62,7 +63,11 @@ const CartProvider = ({ children }: IProps) => {
   });
 
   const addItem = useCallback(
-    (item: CartItem) => addCartMutation.mutateAsync({ ...item, currencyCode: selectedCurrency }),
+    (item: CartItem) =>
+      addCartMutation.mutateAsync({ ...item, currencyCode: selectedCurrency }).then(result => {
+        sampleError('add-to-cart');
+        return result;
+      }),
     [addCartMutation, selectedCurrency]
   );
 

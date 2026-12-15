@@ -14,6 +14,7 @@ const {
   PUBLIC_FARO_URL = '',
   PUBLIC_FARO_APP_NAME = '',
   PUBLIC_FARO_ENVIRONMENT = '',
+  PUBLIC_FARO_SAMPLE_ERRORS = '',
 } = process.env;
 
 export default class MyDocument extends Document<{ envString: string }> {
@@ -51,6 +52,7 @@ export default class MyDocument extends Document<{ envString: string }> {
           NEXT_PUBLIC_FARO_URL: ${JSON.stringify(PUBLIC_FARO_URL)},
           NEXT_PUBLIC_FARO_APP_NAME: ${JSON.stringify(PUBLIC_FARO_APP_NAME)},
           NEXT_PUBLIC_FARO_ENVIRONMENT: ${JSON.stringify(PUBLIC_FARO_ENVIRONMENT)},
+          NEXT_PUBLIC_FARO_SAMPLE_ERRORS: ${JSON.stringify(PUBLIC_FARO_SAMPLE_ERRORS)},
         };`;
       return {
         ...initialProps,
