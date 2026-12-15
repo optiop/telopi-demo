@@ -23,6 +23,11 @@ import { type Faro, getWebInstrumentations, initializeFaro } from '@grafana/faro
  * a "referrer" event with only the referring site's hostname, once per page
  * load, and nothing when the visitor came from the shop's own pages (with or
  * without "www.").
+ *
+ * And the browser's time zone (for example Europe/Berlin) as the session
+ * attribute "timezone", which Telopi's Faro receiver turns into the visitor's
+ * country for the RUM app's Geography tab (PLT-338, optiop/gaas ADR-0086), so
+ * no IP address is needed.
  */
 let started = false;
 let instance: Faro | undefined;
@@ -48,6 +53,9 @@ const FrontendFaro = () => {
       app: {
         name: NEXT_PUBLIC_FARO_APP_NAME || NEXT_PUBLIC_OTEL_SERVICE_NAME || 'frontend-web',
         environment: NEXT_PUBLIC_FARO_ENVIRONMENT || 'demo',
+      },
+      sessionTracking: {
+        session: { attributes: { timezone: Intl.DateTimeFormat().resolvedOptions().timeZone } },
       },
       // The OpenTelemetry SDK's console instrumentation already sends console output.
       instrumentations: getWebInstrumentations({ captureConsole: false }),

@@ -1,0 +1,7 @@
+change_type: enhancement
+
+component: frontend
+
+note: "Telopi (PLT-338): Faro sends the browser's time zone as the session attribute timezone, which Telopi turns into the visitor's country for the RUM app's Geography tab."
+
+issues: [6]
