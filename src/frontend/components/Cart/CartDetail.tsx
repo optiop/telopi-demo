@@ -54,10 +54,15 @@ const CartDetail = () => {
         },
       });
 
-      push({
-        pathname: `/cart/checkout/${order.orderId}`,
-        query: { order: JSON.stringify(order) },
-      });
+      // Telopi: the address bar gets the page without the order, which holds the
+      // delivery address: browser telemetry reports the page's address (PLT-332).
+      push(
+        {
+          pathname: `/cart/checkout/${order.orderId}`,
+          query: { order: JSON.stringify(order) },
+        },
+        `/cart/checkout/${order.orderId}`
+      );
     },
     [placeOrder, push, selectedCurrency]
   );

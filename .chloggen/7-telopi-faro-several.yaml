@@ -1,0 +1,7 @@
+change_type: enhancement
+
+component: frontend
+
+note: "Telopi (PLT-332): PUBLIC_FARO_URL takes several addresses, and a finished order's page no longer has the order, with its delivery address, in its web address."
+
+issues: [7]

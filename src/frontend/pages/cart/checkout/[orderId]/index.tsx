@@ -61,9 +61,9 @@ const Checkout: NextPage = () => {
 
             <S.RightColumn>
               <S.SectionTitle>Shipping Address</S.SectionTitle>
-              <S.AddressText>{shippingAddress.streetAddress}</S.AddressText>
-              <S.AddressText>{shippingAddress.city}, {shippingAddress.state} {shippingAddress.zipCode}</S.AddressText>
-              <S.AddressText>{shippingAddress.country}</S.AddressText>
+              <S.AddressText>{shippingAddress?.streetAddress}</S.AddressText>
+              <S.AddressText>{shippingAddress?.city}, {shippingAddress?.state} {shippingAddress?.zipCode}</S.AddressText>
+              <S.AddressText>{shippingAddress?.country}</S.AddressText>
             </S.RightColumn>
 
             <S.ItemsSection>
