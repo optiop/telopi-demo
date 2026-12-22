@@ -1,13 +1,15 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import { type Faro, getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
+import { type Faro, FetchTransport, getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
 
 /**
  * Telopi (optiop/telopi-demo): Grafana Faro beside the OpenTelemetry browser
  * SDK, for Telopi's Real User Monitoring app, which reads Faro's page loads,
  * web vitals, errors and sessions. Off unless PUBLIC_FARO_URL is set, so the
- * shop behaves as upstream's without it.
+ * shop behaves as upstream's without it. It may hold several addresses, with
+ * commas between them: every one gets everything, each on its own, so one that
+ * is down does not hold up the others (PLT-332).
  *
  * No Faro tracing: the OpenTelemetry SDK already traces fetch and XHR. Each
  * ignores the other's exports, or every export would report the other's and
@@ -49,7 +51,7 @@ const FrontendFaro = () => {
 
   try {
     const faro = initializeFaro({
-      url: NEXT_PUBLIC_FARO_URL,
+      transports: NEXT_PUBLIC_FARO_URL.split(',').map(url => new FetchTransport({ url: url.trim() })),
       app: {
         name: NEXT_PUBLIC_FARO_APP_NAME || NEXT_PUBLIC_OTEL_SERVICE_NAME || 'frontend-web',
         environment: NEXT_PUBLIC_FARO_ENVIRONMENT || 'demo',

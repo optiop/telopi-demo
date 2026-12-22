@@ -37,8 +37,8 @@ const {
 
 const tracesUrl = NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT || 'http://localhost:4318/v1/traces';
 const logsUrl = NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT || 'http://localhost:4318/v1/logs';
-// Faro's endpoint too (FrontendFaro.ts), so its sends are not traced.
-const exportUrls = [tracesUrl, logsUrl, ...(typeof window !== 'undefined' && window.ENV?.NEXT_PUBLIC_FARO_URL ? [window.ENV.NEXT_PUBLIC_FARO_URL] : [])];
+// Faro's addresses too (FrontendFaro.ts), so its sends are not traced.
+const exportUrls = [tracesUrl, logsUrl, ...(typeof window !== 'undefined' && window.ENV?.NEXT_PUBLIC_FARO_URL ? window.ENV.NEXT_PUBLIC_FARO_URL.split(',').map(url => url.trim()) : [])];
 
 const batchProcessorConfig = { scheduledDelayMillis: 500 };
 
