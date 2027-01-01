@@ -1,0 +1,7 @@
+change_type: bug_fix
+
+component: frontend
+
+note: "The footer's year is drawn in the browser, so that it no longer breaks hydration after New Year"
+
+issues: [8]
